@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk - Gestion de pépinière</title>
+
+  <!-- Polices -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Icônes -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+
+  <!-- Tailwind CSS (généré par "npm run dev" ou "npm run build") -->
+  <link rel="stylesheet" href="dist/output.css">
+</head>
+
+<body class="bg-cream font-sans text-gray-800">
+
+  <!-- ========== HEADER ========== -->
+  <header class="border-b border-sand bg-white">
+    <div class="flex flex-wrap items-center justify-between gap-4 px-4 py-5 lg:px-10">
+      <a href="#" class="font-serif text-3xl text-forest lg:text-4xl">Flora<em class="text-gold">Desk</em></a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="flex gap-8 text-base text-gray-500 lg:text-lg">
+          <li><a href="#tableau" class="text-forest">Tableau de bord</a></li>
+          <li><a href="#inventaire" class="hover:text-forest">Inventaire</a></li>
+          <li><a href="#meteo" class="hover:text-forest">Météo</a></li>
+        </ul>
+      </nav>
+
+      <a href="#modal-plante" id="btn-ajouter" class="rounded-full bg-forest px-6 py-3 text-base text-white hover:opacity-90">
+        <i class="ti ti-plus"></i> Ajouter une plante
+      </a>
+    </div>
+  </header>
+
+  <main class="px-4 py-10 lg:px-10">
+
+    <!-- ========== TABLEAU DE BORD : KPIs + MÉTÉO ========== -->
+    <section id="tableau" class="grid gap-6 lg:grid-cols-3">
+
+      <!-- KPIs -->
+      <div class="flex flex-col justify-between lg:col-span-2">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-gold">Inventaire</p>
+          <h1 class="mt-2 font-serif text-5xl text-forest lg:text-6xl">
+            L'état de votre pépinière, <em class="text-gold">en un coup d'œil.</em>
+          </h1>
+          <p class="mt-4 max-w-2xl text-lg text-gray-500 lg:text-xl">
+            Suivez vos stocks, repérez les plantes en rupture et adaptez l'arrosage à la météo du jour.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-sand bg-white p-6">
+            <p class="text-base text-gray-500"><i class="ti ti-list-details"></i> Références</p>
+            <p id="kpi-references" class="mt-2 font-serif text-5xl text-forest">24</p>
+          </div>
+
+          <div class="rounded-2xl border border-sand bg-white p-6">
+            <p class="text-base text-gray-500"><i class="ti ti-packages"></i> Unités</p>
+            <p id="kpi-quantite" class="mt-2 font-serif text-5xl text-forest">486</p>
+          </div>
+
+          <div class="rounded-2xl bg-forest p-6 text-white">
+            <p class="text-base text-gray-300"><i class="ti ti-coins"></i> Valeur totale</p>
+            <p class="mt-2 font-serif text-5xl"><span id="kpi-valeur">38 450</span> <span class="text-xl">DH</span></p>
+          </div>
+        </div>
+
+        <!-- Alerte stock critique -->
+        <p id="alerte-critique" class="mt-4 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-base text-clay">
+          <i class="ti ti-alert-triangle text-xl"></i>
+          <span><strong>2 plantes</strong> sont en stock critique (5 unités ou moins).</span>
+        </p>
+      </div>
+
+      <!-- Météo -->
+      <aside id="meteo" class="rounded-2xl bg-forest p-6 text-white">
+        <h2 class="flex items-center justify-between text-sm uppercase tracking-widest text-gray-300">
+          Météo de la pépinière <i class="ti ti-sun text-3xl text-yellow-300"></i>
+        </h2>
+
+        <form id="form-meteo" class="mt-4 flex gap-2">
+          <label for="ville" class="sr-only">Ville</label>
+          <select id="ville" class="flex-1 rounded-full bg-white/10 px-4 py-3 text-base text-white">
+            <option class="text-black">Rabat</option>
+            <option class="text-black">Casablanca</option>
+            <option class="text-black" selected>Marrakech</option>
+            <option class="text-black">Agadir</option>
+            <option class="text-black">Safi</option>
+            <option class="text-black">Youssoufia</option>
+            <option class="text-black">Nador</option>
+            <option class="text-black">Meknès</option>
+          </select>
+          <button type="submit" class="rounded-full bg-yellow-300 px-4 text-forest" aria-label="Rechercher">
+            <i class="ti ti-search"></i>
+          </button>
+        </form>
+
+        <!-- Résultat météo -->
+        <div id="meteo-resultat" class="mt-6">
+          <p class="text-base text-gray-300"><i class="ti ti-map-pin"></i> Marrakech</p>
+          <p class="font-serif text-7xl">31°C</p>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 text-base">
+            <p class="rounded-xl bg-white/10 p-3"><i class="ti ti-wind"></i> Vent<br><strong>8 km/h</strong></p>
+            <p class="rounded-xl bg-white/10 p-3"><i class="ti ti-droplet"></i> Pluie<br><strong>0 mm</strong></p>
+          </div>
+
+          <p class="mt-4 rounded-xl bg-yellow-300/20 p-3 text-base italic text-yellow-200">
+            <i class="ti ti-bulb"></i> Forte chaleur : surveiller l'hydratation.
+          </p>
+        </div>
+
+        <!-- Chargement (caché) -->
+        <p id="meteo-chargement" class="mt-6 hidden text-sm text-gray-300">
+          <i class="ti ti-loader-2 animate-spin"></i> Chargement de la météo…
+        </p>
+
+        <!-- Erreur (cachée) -->
+        <p id="meteo-erreur" class="mt-6 hidden rounded-xl bg-red-500/20 p-3 text-sm text-red-200">
+          <i class="ti ti-alert-circle"></i> Ville introuvable. Réessayez.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ========== INVENTAIRE ========== -->
+    <section id="inventaire" class="mt-16">
+      <h2 class="font-serif text-4xl text-forest">Inventaire des plantes</h2>
+
+      <!-- Recherche, filtre, tri -->
+      <div class="mt-6 flex flex-col gap-3 md:flex-row">
+        <label for="recherche" class="sr-only">Rechercher</label>
+        <input type="search" id="recherche" placeholder="Rechercher une plante…"
+               class="flex-1 rounded-full border border-sand bg-white px-5 py-2.5 text-sm focus:border-forest focus:outline-none">
+
+        <label for="filtre-categorie" class="sr-only">Catégorie</label>
+        <select id="filtre-categorie" class="rounded-full border border-sand bg-white px-5 py-2.5 text-sm">
+          <option value="">Toutes les catégories</option>
+          <option>Plante d'intérieur</option>
+          <option>Aromatique</option>
+          <option>Arbre fruitier</option>
+          <option>Succulente</option>
+        </select>
+
+        <label for="tri" class="sr-only">Trier</label>
+        <select id="tri" class="rounded-full border border-sand bg-white px-5 py-2.5 text-sm">
+          <option value="nom-asc">Nom (A-Z)</option>
+          <option value="nom-desc">Nom (Z-A)</option>
+          <option value="prix-asc">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="quantite">Quantité</option>
+        </select>
+      </div>
+
+      <!-- Grille des plantes -->
+      <div id="grille-plantes" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Carte 1 -->
+        <article class="overflow-hidden rounded-2xl border border-sand bg-white transition hover:-translate-y-1 hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&q=70" alt="Monstera" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <p class="text-xs text-gold">Plante d'intérieur</p>
+            <h3 class="font-serif text-xl text-forest">Monstera</h3>
+            <p class="text-sm italic text-gray-500">Monstera deliciosa</p>
+            <div class="mt-4 flex justify-between text-sm">
+              <span class="text-gray-500">12 en stock</span>
+              <strong>180 DH</strong>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
+              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 2 : stock critique -->
+        <article class="relative overflow-hidden rounded-2xl border border-red-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="absolute right-3 top-3 rounded-full bg-clay px-3 py-1 text-xs text-white">Stock critique</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basil-Basilico-Ocimum_basilicum-albahaca.jpg?width=600" alt="Basilic" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <p class="text-xs text-gold">Aromatique</p>
+            <h3 class="font-serif text-xl text-forest">Basilic</h3>
+            <p class="text-sm italic text-gray-500">Ocimum basilicum</p>
+            <div class="mt-4 flex justify-between text-sm">
+              <span class="text-clay">4 en stock</span>
+              <strong>25 DH</strong>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
+              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 3 -->
+        <article class="overflow-hidden rounded-2xl border border-sand bg-white transition hover:-translate-y-1 hover:shadow-lg">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lemon_tree.jpg?width=600" alt="Citronnier" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <p class="text-xs text-gold">Arbre fruitier</p>
+            <h3 class="font-serif text-xl text-forest">Citronnier</h3>
+            <p class="text-sm italic text-gray-500">Citrus limon</p>
+            <div class="mt-4 flex justify-between text-sm">
+              <span class="text-gray-500">8 en stock</span>
+              <strong>350 DH</strong>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
+              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 4 -->
+        <article class="overflow-hidden rounded-2xl border border-sand bg-white transition hover:-translate-y-1 hover:shadow-lg">
+          <img src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?w=600&q=70" alt="Aloe vera" class="h-48 w-full object-cover">
+          <div class="p-5">
+            <p class="text-xs text-gold">Succulente</p>
+            <h3 class="font-serif text-xl text-forest">Aloe vera</h3>
+            <p class="text-sm italic text-gray-500">Aloe barbadensis</p>
+            <div class="mt-4 flex justify-between text-sm">
+              <span class="text-gray-500">35 en stock</span>
+              <strong>60 DH</strong>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
+              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Aucun résultat (caché) -->
+      <div id="etat-vide" class="mt-8 hidden rounded-2xl border border-dashed border-sand bg-white p-12 text-center">
+        <i class="ti ti-plant-off text-5xl text-gold"></i>
+        <h3 class="mt-4 font-serif text-2xl text-forest">Aucune plante trouvée</h3>
+        <p class="mt-2 text-sm text-gray-500">Essayez un autre nom ou une autre catégorie.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="mt-10 bg-forest py-6 text-center text-sm text-gray-300">
+    © 2026 FloraDesk · Météo : Open-Meteo
+  </footer>
+
+  <!-- ========== MODALE : AJOUTER / MODIFIER (cachée) ========== -->
+  <!-- S'ouvre avec un lien href="#modal-plante" (variante Tailwind target:) -->
+  <div id="modal-plante" class="fixed inset-0 hidden items-center target:flex justify-center bg-black/50 p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-cream p-6">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl text-forest">Ajouter une plante</h2>
+        <a href="#" id="btn-fermer" class="text-2xl text-gray-500" aria-label="Fermer"><i class="ti ti-x"></i></a>
+      </div>
+
+      <form id="form-plante" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
+        <div class="sm:col-span-2">
+          <label for="nom" class="text-sm font-medium">Nom *</label>
+          <input id="nom" type="text" placeholder="Basilic" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+          <p id="erreur-nom" class="mt-1 hidden text-xs text-clay">Nom invalide (lettres uniquement).</p>
+        </div>
+
+        <div>
+          <label for="categorie" class="text-sm font-medium">Catégorie *</label>
+          <select id="categorie" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+            <option value="">Choisir…</option>
+            <option>Plante d'intérieur</option>
+            <option>Aromatique</option>
+            <option>Arbre fruitier</option>
+            <option>Succulente</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="exposition" class="text-sm font-medium">Exposition *</label>
+          <select id="exposition" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+            <option value="">Choisir…</option>
+            <option>Plein soleil</option>
+            <option>Mi-ombre</option>
+            <option>Ombre</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="quantite" class="text-sm font-medium">Quantité *</label>
+          <input id="quantite" type="number" placeholder="12" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+        </div>
+
+        <div>
+          <label for="prix" class="text-sm font-medium">Prix (DH) *</label>
+          <input id="prix" type="text" placeholder="25" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="image" class="text-sm font-medium">URL image (optionnel)</label>
+          <input id="image" type="url" placeholder="https://..." class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+        </div>
+
+        <div class="flex justify-end gap-3 sm:col-span-2">
+          <a href="#" class="rounded-full border border-sand px-5 py-2 text-sm">Annuler</a>
+          <button type="submit" class="rounded-full bg-forest px-5 py-2 text-sm text-white">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

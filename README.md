@@ -6,8 +6,8 @@ FloraDesk est une application web Front-End responsive développée en **JavaScr
 
 Les données initiales des plantes sont chargées depuis un fichier JSON local (`plants.json`) puis gérées en mémoire. L'application consomme l'API météo publique **Open-Meteo** pour afficher la météo de la pépinière selon la ville choisie.
 
-- 🔗 **Application en ligne :** [lien de déploiement](#)
-- 📋 **Tableau de suivi (Jira / GitHub Projects) :** [lien du tableau](#)
+- 🔗 **Application en ligne :** [https://github.com/Fertaqfatimaezzahra/SC-FloraDesk-Nursery-Management-Agricultural-Weather](#)
+- 📋 **Tableau de suivi (Jira / GitHub Projects) :** [https://github.com/users/Fertaqfatimaezzahra/projects/5](#)
 
 ---
 
