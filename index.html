@@ -56,24 +56,24 @@
         <div class="mt-8 grid gap-4 sm:grid-cols-3">
           <div class="rounded-2xl border border-sand bg-white p-6">
             <p class="text-base text-gray-500"><i class="ti ti-list-details"></i> Références</p>
-            <p id="kpi-references" class="mt-2 font-serif text-5xl text-forest">24</p>
+            <p id="kpi-references" class="mt-2 font-serif text-5xl text-forest">0</p>
           </div>
 
           <div class="rounded-2xl border border-sand bg-white p-6">
             <p class="text-base text-gray-500"><i class="ti ti-packages"></i> Unités</p>
-            <p id="kpi-quantite" class="mt-2 font-serif text-5xl text-forest">486</p>
+            <p id="kpi-quantite" class="mt-2 font-serif text-5xl text-forest">0</p>
           </div>
 
           <div class="rounded-2xl bg-forest p-6 text-white">
             <p class="text-base text-gray-300"><i class="ti ti-coins"></i> Valeur totale</p>
-            <p class="mt-2 font-serif text-5xl"><span id="kpi-valeur">38 450</span> <span class="text-xl">DH</span></p>
+            <p class="mt-2 font-serif text-5xl"><span id="kpi-valeur">0</span> <span class="text-xl">DH</span></p>
           </div>
         </div>
 
         <!-- Alerte stock critique -->
         <p id="alerte-critique" class="mt-4 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-base text-clay">
           <i class="ti ti-alert-triangle text-xl"></i>
-          <span><strong>2 plantes</strong> sont en stock critique (5 unités ou moins).</span>
+          <span id="alerte-critique-texte"></span>
         </p>
       </div>
 
@@ -144,6 +144,8 @@
           <option>Aromatique</option>
           <option>Arbre fruitier</option>
           <option>Succulente</option>
+          <option>Plante ornementale</option>
+          <option>Lumière indirecte</option>
         </select>
 
         <label for="tri" class="sr-only">Trier</label>
@@ -157,81 +159,10 @@
       </div>
 
       <!-- Grille des plantes -->
-      <div id="grille-plantes" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div id="grille-plantes" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
 
         <!-- Carte 1 -->
-        <article class="overflow-hidden rounded-2xl border border-sand bg-white transition hover:-translate-y-1 hover:shadow-lg">
-          <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=600&q=70" alt="Monstera" class="h-48 w-full object-cover">
-          <div class="p-5">
-            <p class="text-xs text-gold">Plante d'intérieur</p>
-            <h3 class="font-serif text-xl text-forest">Monstera</h3>
-            <p class="text-sm italic text-gray-500">Monstera deliciosa</p>
-            <div class="mt-4 flex justify-between text-sm">
-              <span class="text-gray-500">12 en stock</span>
-              <strong>180 DH</strong>
-            </div>
-            <div class="mt-4 flex gap-2">
-              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
-              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Carte 2 : stock critique -->
-        <article class="relative overflow-hidden rounded-2xl border border-red-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
-          <span class="absolute right-3 top-3 rounded-full bg-clay px-3 py-1 text-xs text-white">Stock critique</span>
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Basil-Basilico-Ocimum_basilicum-albahaca.jpg?width=600" alt="Basilic" class="h-48 w-full object-cover">
-          <div class="p-5">
-            <p class="text-xs text-gold">Aromatique</p>
-            <h3 class="font-serif text-xl text-forest">Basilic</h3>
-            <p class="text-sm italic text-gray-500">Ocimum basilicum</p>
-            <div class="mt-4 flex justify-between text-sm">
-              <span class="text-clay">4 en stock</span>
-              <strong>25 DH</strong>
-            </div>
-            <div class="mt-4 flex gap-2">
-              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
-              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Carte 3 -->
-        <article class="overflow-hidden rounded-2xl border border-sand bg-white transition hover:-translate-y-1 hover:shadow-lg">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lemon_tree.jpg?width=600" alt="Citronnier" class="h-48 w-full object-cover">
-          <div class="p-5">
-            <p class="text-xs text-gold">Arbre fruitier</p>
-            <h3 class="font-serif text-xl text-forest">Citronnier</h3>
-            <p class="text-sm italic text-gray-500">Citrus limon</p>
-            <div class="mt-4 flex justify-between text-sm">
-              <span class="text-gray-500">8 en stock</span>
-              <strong>350 DH</strong>
-            </div>
-            <div class="mt-4 flex gap-2">
-              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
-              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Carte 4 -->
-        <article class="overflow-hidden rounded-2xl border border-sand bg-white transition hover:-translate-y-1 hover:shadow-lg">
-          <img src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?w=600&q=70" alt="Aloe vera" class="h-48 w-full object-cover">
-          <div class="p-5">
-            <p class="text-xs text-gold">Succulente</p>
-            <h3 class="font-serif text-xl text-forest">Aloe vera</h3>
-            <p class="text-sm italic text-gray-500">Aloe barbadensis</p>
-            <div class="mt-4 flex justify-between text-sm">
-              <span class="text-gray-500">35 en stock</span>
-              <strong>60 DH</strong>
-            </div>
-            <div class="mt-4 flex gap-2">
-              <a href="#modal-plante" class="flex-1 rounded-full border border-sand py-1.5 text-center text-sm hover:bg-sage"><i class="ti ti-pencil"></i> Modifier</a>
-              <button type="button" class="rounded-full border border-sand px-3 py-1.5 text-sm text-clay hover:bg-red-50" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
-            </div>
-          </div>
-        </article>
-      </div>
+      
 
       <!-- Aucun résultat (caché) -->
       <div id="etat-vide" class="mt-8 hidden rounded-2xl border border-dashed border-sand bg-white p-12 text-center">
@@ -306,6 +237,7 @@
       </form>
     </div>
   </div>
+<script type="module" src="js/main.js"></script>
 
 </body>
 </html>
