@@ -1,13 +1,28 @@
+import { help } from "commander";
 
-const PLANTS_URL = './plants.json';
 
- export async function fetchPlants() {
-  const response = await fetch(PLANTS_URL);
-  if (!response.ok) {
-    throw new Error(`Erreur HTTP ${response.status}`);
+const PLANTS_URL = ' http://localhost:3000/';
+export async function requeste(methode,route,body=null){
+  const option ={
+    methode : methode ,
+    head: {
+      "content-type " : "application/json"
+    }
   }
-  console.log(response)
-  const data= await response.json();
-  return data.plants
+
+  if(body!== null){
+    option.body =  JSON.stringify(body)
+  }
+  const response = await fetch(`${PLANTS_URL}${route}`,option)
+  if(!response.ok){
+    throw new Error(` connexion failed : ${response.status}`)
+  }
+  if(methode === "DELETE"){
+    return null ;
+  }
+  return response.json();
+
+
+
 }
 
