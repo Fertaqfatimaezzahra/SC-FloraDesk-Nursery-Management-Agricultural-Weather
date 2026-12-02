@@ -6,6 +6,8 @@ import {
   renderInventoryLoading,
   renderInventoryError,
 } from './render.js';
+// import { validateplant , show
+// }
 
 // State : le tableau des plantes en mémoire
 let plants = [];

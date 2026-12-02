@@ -1,15 +1,13 @@
 
 const PLANTS_URL = './plants.json';
 
-async function getJSON(url) {
-  const response = await fetch(url);
+ export async function fetchPlants() {
+  const response = await fetch(PLANTS_URL);
   if (!response.ok) {
     throw new Error(`Erreur HTTP ${response.status}`);
   }
-  return response.json();
+  console.log(response)
+  const data= await response.json();
+  return data.plants
 }
 
-export async function fetchPlants() {
-  const data = await getJSON(PLANTS_URL);
-  return data.plants;
-}
