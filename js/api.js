@@ -29,3 +29,8 @@ export async function getplants(route){
   return data ;
 } 
 
+export async function uploadPlant(body) {
+  await request("POST","plants",body)
+  
+}
+
