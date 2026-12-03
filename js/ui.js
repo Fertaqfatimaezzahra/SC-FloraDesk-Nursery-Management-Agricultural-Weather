@@ -1,5 +1,6 @@
  
 export function affichageplants(grille,plants){
+  grille.innerHTML = ""
     plants.forEach(plant => {
         if(plant.quantity===0){
             const article = document.createElement('article')
@@ -210,8 +211,9 @@ grille.append(article)
 
 
 // Afficher un message d'erreur à la place des cartes
-export function showError(message) {
-  grid.innerHTML = `
+export function showError(message,grille) {
+
+  grille.innerHTML = `
     <p class="col-span-full rounded-2xl bg-red-50 p-6 text-center text-clay">
       <i class="ti ti-alert-circle"></i> ${message}
     </p>`;

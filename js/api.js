@@ -4,9 +4,9 @@
 const PLANTS_URL = ' http://localhost:3000/';
 export async function request(methode,route,body=null){
   const option ={
-    methode : methode ,
-    head: {
-      "content-type " : "application/json"
+    method : methode ,
+    headers: {
+      "Content-type" : "application/json"
     }
   }
 

@@ -219,21 +219,24 @@
         <div>
           <label for="quantite" class="text-sm font-medium">Quantité *</label>
           <input id="quantite" type="number" placeholder="12" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+          <p id="erreur-quantite" class="mt-1 hidden text-xs text-clay">Quantité invalide (nombre entier).</p>
         </div>
 
         <div>
           <label for="prix" class="text-sm font-medium">Prix (DH) *</label>
           <input id="prix" type="text" placeholder="25" class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+          <p id="erreur-prix" class="mt-1 hidden text-xs text-clay">Prix invalide (ex : 25 ou 25.50).</p>
         </div>
 
         <div class="sm:col-span-2">
           <label for="image" class="text-sm font-medium">URL image (optionnel)</label>
           <input id="image" type="url" placeholder="https://..." class="mt-1 w-full rounded-xl border border-sand bg-white px-4 py-2">
+          <p id="erreur-image" class="mt-1 hidden text-xs text-clay">URL d'image invalide.</p>
         </div>
 
         <div class="flex justify-end gap-3 sm:col-span-2">
           <a href="#" class="rounded-full border border-sand px-5 py-2 text-sm">Annuler</a>
-          <button type="submit" class="rounded-full bg-forest px-5 py-2 text-sm text-white">Enregistrer</button>
+          <button  id="submit"  type="submit" class="rounded-full bg-forest px-5 py-2 text-sm text-white">Enregistrer</button>
         </div>
       </form>
     </div>
