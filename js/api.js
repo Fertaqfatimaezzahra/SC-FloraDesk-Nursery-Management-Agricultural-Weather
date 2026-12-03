@@ -1,8 +1,8 @@
-import { help } from "commander";
+
 
 
 const PLANTS_URL = ' http://localhost:3000/';
-export async function requeste(methode,route,body=null){
+export async function request(methode,route,body=null){
   const option ={
     methode : methode ,
     head: {
@@ -21,8 +21,11 @@ export async function requeste(methode,route,body=null){
     return null ;
   }
   return response.json();
-
-
-
 }
+
+
+export async function getplants(route){
+  const data = await request("GET",route);
+  return data ;
+} 
 
