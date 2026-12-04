@@ -1,6 +1,3 @@
-
-
-
 const PLANTS_URL = ' http://localhost:3000/';
 export async function request(methode,route,body=null){
   const option ={

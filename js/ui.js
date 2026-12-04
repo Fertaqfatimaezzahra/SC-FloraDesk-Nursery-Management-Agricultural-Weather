@@ -2,7 +2,7 @@
 export function affichageplants(grille,plants){
   grille.innerHTML = ""
     plants.forEach(plant => {
-        if(plant.quantity===0){
+        if((plant.quantity)===0){
             const article = document.createElement('article')
 article.dataset.id = plant.id
 article.classList.add("relative", "flex", "flex-col", "overflow-hidden", "rounded-2xl", "border", "border-dashed", "border-gray-300", "bg-white", "transition", "hover:-translate-y-1", "hover:shadow-lg")
@@ -50,6 +50,7 @@ cardActions.classList.add("mt-4", "flex", "gap-2")
 const btnEdit = document.createElement('button')
 btnEdit.type = "button"
 btnEdit.dataset.action = "edit"
+btnEdit.id= plant.id
 btnEdit.classList.add("flex-1", "rounded-full", "border", "border-sand", "py-1.5", "text-center", "text-sm", "hover:bg-sage")
 const editIcon = document.createElement('i')
 editIcon.classList.add("ti", "ti-pencil")
@@ -119,6 +120,7 @@ grille.append(article)
   const btnEdit = document.createElement('button')
   btnEdit.type = "button"
   btnEdit.dataset.action = "edit"
+  btnEdit.id= plant.id
   btnEdit.classList.add("flex-1", "rounded-full", "border", "border-sand", "py-1.5", "text-center", "text-sm", "hover:bg-sage")
   const editIcon = document.createElement('i')
   editIcon.classList.add("ti", "ti-pencil")
@@ -183,6 +185,7 @@ cardActions.classList.add("mt-4", "flex", "gap-2")
 const btnEdit = document.createElement('button')
 btnEdit.type = "button"
 btnEdit.dataset.action = "edit"
+ btnEdit.id= plant.id
 btnEdit.classList.add("flex-1", "rounded-full", "border", "border-sand", "py-1.5", "text-center", "text-sm", "hover:bg-sage")
 const editIcon = document.createElement('i')
 editIcon.classList.add("ti", "ti-pencil")

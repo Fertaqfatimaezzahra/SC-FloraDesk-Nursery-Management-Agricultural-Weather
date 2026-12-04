@@ -177,9 +177,9 @@
     © 2026 FloraDesk · Météo : Open-Meteo
   </footer>
 
-  <!-- ========== MODALE : AJOUTER / MODIFIER (cachée) ========== -->
-  <!-- S'ouvre avec un lien href="#modal-plante" (variante Tailwind target:) -->
-  <div id="modal-plante" class="fixed inset-0 hidden items-center target:flex justify-center bg-black/50 p-4">
+  <!-- ========== MODALE : AJOUTER / MODIFIER (dialog) ========== -->
+  <!-- S'ouvre en JS avec showModal() et se ferme avec close() -->
+  <dialog id="modal-plante" class="w-[calc(100%-2rem)] max-w-lg bg-transparent backdrop:bg-black/50">
     <div class="w-full max-w-lg rounded-2xl bg-cream p-6">
       <div class="flex items-center justify-between">
         <h2 class="font-serif text-2xl text-forest">Ajouter une plante</h2>
@@ -240,7 +240,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </dialog>
 <script type="module" src="js/main.js"></script>
 
 </body>

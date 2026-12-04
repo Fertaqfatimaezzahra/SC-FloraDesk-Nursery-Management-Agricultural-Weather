@@ -1341,6 +1341,17 @@
       "quantity": "11",
       "price": "11",
       "image": "https://placehold.co/600x400/EEF3EF/1F3B2D/png?text=Image+indisponible&font=playfair-display"
+    },
+    {
+      "id": "plt-1796380783043",
+      "name": "Al",
+      "scientificName": "",
+      "category": "Plante d'intérieur",
+      "exposition": "Plein soleil",
+      "watering": "",
+      "quantity": 12,
+      "price": 12,
+      "image": "https://placehold.co/600x400/EEF3EF/1F3B2D/png?text=Image+indisponible&font=playfair-display"
     }
   ]
 }
