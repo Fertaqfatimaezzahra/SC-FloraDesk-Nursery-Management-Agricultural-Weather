@@ -206,10 +206,8 @@ article.append(image, cardBody)
 
 grille.append(article)
 
-
     }
-    });
-
+  });
 }
 
 
