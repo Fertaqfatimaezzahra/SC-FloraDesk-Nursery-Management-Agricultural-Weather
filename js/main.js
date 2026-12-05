@@ -1,4 +1,4 @@
-import { getplants , uploadPlant, getPlantById, updateplant ,CheckNameUsed} from './api.js';
+import { getplants , uploadPlant, getPlantById, updateplant , CheckNameUsed, deletePlant} from './api.js';
 import { affichageplants,showError } from './ui.js';
 import { regexvalidation } from './validation.js';
 
@@ -17,7 +17,7 @@ const inputExposition = document.querySelector("#exposition");
 const inputPrix = document.querySelector("#prix");
 const inputQuantite = document.querySelector("#quantite");
 const inputImage = document.querySelector("#image");
-
+const dialogueDelete = document.querySelector("#dialog-confirmation")
 
 
 
@@ -86,7 +86,7 @@ if(finalchecker===true){
 ///////////////affichage dialogUe
 
  btnajouter.addEventListener("click" , event =>{
-   btnSumbit.dataset.action = "submit"
+   btnSumbit.dataset.submit = "submit"
    
      dialogue.showModal()
  } )
@@ -103,7 +103,7 @@ let plantId = ""
 form.addEventListener("submit",async event => {
   
     event.preventDefault();
-    if(btnSumbit.dataset.action ==="submit"){
+    if(btnSumbit.dataset.submit ==="submit"){
       
     const plantinfo = {
 id: `plt-${Date.now()}`,
@@ -130,7 +130,7 @@ try{
   
 }
 
- }else if(btnSumbit.dataset.action === "edit" ){
+ }else if(btnSumbit.dataset.submit === "edit" ){
   
 
    const plantinfoModifier = {
@@ -173,12 +173,13 @@ affichageplants(grid,plants)
 
 grid.addEventListener("click", async event => {
    const eventTarget = event.target.closest('[data-action="edit"]')
+  
   if(!eventTarget){
    return ; 
   }
 
   dialogue.showModal();
-  plantId = event.target.id
+  plantId = eventTarget.id
    const plant = await  getPlantById(plantId);
        inputName.value = plant.name;
        inputCategorie.value = plant.category;
@@ -187,11 +188,44 @@ grid.addEventListener("click", async event => {
        inputQuantite.value = plant.quantity;
        inputImage.value = plant.image;
    
-    btnSumbit.dataset.action = "edit"
+    btnSumbit.dataset.submit = "edit"
 
 })
 
+////// delete 
 
+grid.addEventListener("click", async event =>{
+    const deleteEvent = event.target.closest('[data-action="delete"]') ;
+    if(!deleteEvent){
+      return;
+    }
+    const deleteId = deleteEvent.id
+     dialogueDelete.showModal();
 
+     const btnDelete = document.querySelector("#btn-confirmer-suppression");
+     const btnAnnuler = document.querySelector("#btn-annuler-suppression");
+ btnDelete.addEventListener("click" ,async event=>{
 
+    try{
+await deletePlant(deleteId)
+
+}catch{
+    showError("delete failed", grid);
+}
+
+try{
+   plants = await getplants("plants");
+}catch{
+   showError("plant introvable",grid)
+}
+affichageplants(grid,plants)
+   
+  })
+
+btnAnnuler.addEventListener("click",async event => {
+ dialogueDelete.close();
+ return
+})
+
+})
 

@@ -59,6 +59,7 @@ btnEdit.append(editIcon, " Modifier")
 const btnDelete = document.createElement('button')
 btnDelete.type = "button"
 btnDelete.dataset.action = "delete"
+btnDelete.id = plant.id
 btnDelete.setAttribute("aria-label", "Supprimer")
 btnDelete.classList.add("rounded-full", "border", "border-sand", "px-3", "py-1.5", "text-sm", "text-clay", "hover:bg-red-50")
 const deleteIcon = document.createElement('i')
@@ -129,6 +130,7 @@ grille.append(article)
   const btnDelete = document.createElement('button')
   btnDelete.type = "button"
   btnDelete.dataset.action = "delete"
+  btnDelete.id = plant.id
   btnDelete.setAttribute("aria-label", "Supprimer")
   btnDelete.classList.add("rounded-full", "border", "border-sand", "px-3", "py-1.5", "text-sm", "text-clay", "hover:bg-red-50")
   const deleteIcon = document.createElement('i')
@@ -194,6 +196,7 @@ btnEdit.append(editIcon, " Modifier")
 const btnDelete = document.createElement('button')
 btnDelete.type = "button"
 btnDelete.dataset.action = "delete"
+btnDelete.id = plant.id
 btnDelete.setAttribute("aria-label", "Supprimer")
 btnDelete.classList.add("rounded-full", "border", "border-sand", "px-3", "py-1.5", "text-sm", "text-clay", "hover:bg-red-50")
 const deleteIcon = document.createElement('i')

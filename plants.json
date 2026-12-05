@@ -1385,28 +1385,6 @@
       "quantity": 46,
       "price": 15,
       "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-1796497936949",
-      "name": "gbvtfvtfbghn",
-      "scientificName": "",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "",
-      "quantity": 46,
-      "price": 15,
-      "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      "id": "plt-1796498069524",
-      "name": "Rachid ",
-      "scientificName": "",
-      "category": "Plante d'intérieur",
-      "exposition": "Mi-ombre",
-      "watering": "",
-      "quantity": 12,
-      "price": 155,
-      "image": "https://placehold.co/600x400/EEF3EF/1F3B2D/png?text=Image+indisponible&font=playfair-display"
     }
   ]
 }

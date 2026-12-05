@@ -56,3 +56,8 @@ export async function CheckNameUsed(name){
   return  true;
 
 }
+
+
+export async function deletePlant(id) {
+  await request("DELETE",`plants/${id}`)
+}
